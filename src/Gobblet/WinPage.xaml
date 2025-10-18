@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:conv="clr-namespace:Gobblet.Converters"
+             x:Class="Gobblet.WinPage"
+             Shell.NavBarIsVisible="false">
+
+
+    <ContentPage.Resources>
+        <conv:BoolToColorConverter x:Key="BoolToColorsConverter"/>
+        <conv:BoolToBorderColorConverter x:Key="BoolToBorderColorConverter"/>
+    </ContentPage.Resources>
+    <VerticalStackLayout BackgroundColor="LightGray">
+        <VerticalStackLayout HorizontalOptions="Center">
+            <Label 
+                Text="{Binding MsgVictoire}"
+                TextColor="{Binding Couleur}"
+                FontAttributes="Bold"
+                HorizontalOptions="Center" 
+                FontSize="30"
+                Margin="0,15,0,0"/>
+
+            <Label 
+                Text="Plateau de fin :"
+                TextColor="#d09a5e"
+                FontAttributes="Bold"
+                HorizontalOptions="Center" 
+                FontSize="30"
+                />
+        </VerticalStackLayout>
+
+
+        <Grid ColumnDefinitions="350,150,710,150,350"
+              RowDefinitions="100,710,150,65"
+              HorizontalOptions="Center"
+              ColumnSpacing="5"
+              RowSpacing="5">
+
+
+            <Ellipse Fill="White" Grid.Row="1" Grid.Column="2"/>
+
+            <!-- Banc 1-->
+
+            <CollectionView ItemsSource="{Binding Banc1Applati}"
+                SelectionMode="None"
+
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                Grid.Row="1"
+                Grid.Column="1"
+                HeightRequest="250">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border WidthRequest="80" HeightRequest="80"
+                        BackgroundColor="{Binding Couleur, Converter={StaticResource BoolToColorsConverter}}"
+                        StrokeThickness="5"
+                        StrokeShape="RoundRectangle 60, 60">
+
+                            <Label Text="{Binding}"
+                            TextColor="White"
+                            FontSize="32"
+                            HorizontalTextAlignment="Center"
+                            VerticalTextAlignment="Center"/>
+
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- Banc 2-->
+
+            <CollectionView ItemsSource="{Binding Banc2Applati}"
+            SelectionMode="None"
+
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            Grid.Row="1"
+            Grid.Column="3"
+            HeightRequest="250">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border WidthRequest="80" HeightRequest="80"
+                BackgroundColor="{Binding Couleur, Converter={StaticResource BoolToColorsConverter}}"
+                StrokeThickness="5"
+                StrokeShape="RoundRectangle 60, 60">
+
+                            <Label Text="{Binding}"
+                    TextColor="White"
+                    FontSize="32"
+                    HorizontalTextAlignment="Center"
+                    VerticalTextAlignment="Center"/>
+
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+
+            <!--Affichage du Plateau -->
+
+            <CollectionView ItemsSource="{Binding PlateauApplati}"
+                SelectionMode="None"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                Grid.Row="1" 
+                Grid.Column="2" 
+                WidthRequest="550"
+                HeightRequest="520">
+                <CollectionView.ItemsLayout>
+                    <!-- Réduire l'espacement horizontal (Spacing) et augmenter l'espacement vertical (ItemSpacing) -->
+                    <GridItemsLayout Orientation="Vertical" Span="4"  VerticalItemSpacing="25"/>
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border WidthRequest="80" HeightRequest="80"
+                            BackgroundColor="{Binding Couleur, Converter={StaticResource BoolToColorsConverter}}"
+                            Stroke="{Binding EstSelectionee, Converter={StaticResource BoolToBorderColorConverter}}"
+                            StrokeThickness="5"
+                            StrokeShape="RoundRectangle 60, 60">
+                            <Label Text="{Binding}"
+                                TextColor="White"
+                                FontSize="32"
+                                HorizontalTextAlignment="Center"
+                                VerticalTextAlignment="Center"/>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+
+            <Button   
+                Grid.Row="1"
+                Grid.Column="0"
+                FontSize="24"
+                BackgroundColor="#126C87"
+                BorderColor="#f2d49c"
+                BorderWidth="3"
+                CornerRadius="25"
+                Margin="40,0,0,0"
+    
+                x:Name="PlayAgain"
+                Text="Rejouer"
+                Clicked="OnClickedPlayAgain"
+                HorizontalOptions="Start"
+                VerticalOptions="End"/>
+
+            <Button Grid.Column="14" Grid.Row="1"
+                HeightRequest="50"
+                Text="Quit"
+                FontSize="24"
+                BackgroundColor="#126C87"
+                BorderColor="#f2d49c"
+                BorderWidth="3"
+                CornerRadius="25"
+                VerticalOptions="End"
+                Clicked="OnClickedQuit"/>
+        </Grid>
+
+
+    </VerticalStackLayout>
+</ContentPage>

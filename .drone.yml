@@ -1,0 +1,47 @@
+kind: pipeline
+type: docker
+name: Gobblet
+
+trigger:
+  event:
+    - push
+
+steps:
+  - name: code-inspection
+    image: hub.codefirst.iut.uca.fr/marc.chevaldonne/codefirst-dronesonarplugin-dotnet9
+    secrets: [ SONAR_TOKEN ]
+    settings:
+      sonar_host: https://codefirst.iut.uca.fr/sonar/
+      sonar_token:
+        from_secret: SONAR_TOKEN
+    commands:
+      - cd src
+      - dotnet restore GobbletSansMAUI.sln
+      - dotnet sonarscanner begin /k:GameGobblet /d:sonar.host.url=$${PLUGIN_SONAR_HOST} /d:sonar.coverageReportPaths="coveragereport/SonarQube.xml" /d:sonar.coverage.exclusions="Gobblet.UnitTests/**,**/GobbletConsole/**,**/Gobblet.Model/Evenements/**,**/Gobblet.Model/Exceptions.cs" /d:sonar.login=$${PLUGIN_SONAR_TOKEN} 
+      - dotnet build GobbletSansMAUI.sln -c Release --no-restore
+      - dotnet test GobbletSansMAUI.sln --logger trx --no-restore /p:CollectCoverage=true /p:CoverletOutputFormat=cobertura --collect "XPlat Code Coverage"
+      - reportgenerator -reports:"**/coverage.cobertura.xml" -reporttypes:SonarQube -targetdir:"coveragereport"
+      - dotnet publish GobbletSansMAUI.sln -c Release --no-restore -o CI_PROJECT_DIR/build/release
+      - dotnet sonarscanner end /d:sonar.login=$${PLUGIN_SONAR_TOKEN}
+
+  - name: tests
+    image: mcr.microsoft.com/dotnet/sdk:9.0
+    commands:
+      - cd src
+      - dotnet restore GobbletSansMAUI.sln
+      - dotnet test GobbletSansMAUI.sln --no-restore /p:CollectCoverage=true /p:CoverletOutputFormat=cobertura --collect "XPlat Code Coverage"
+    depends_on: [code-inspection] 
+
+
+  - name: generate-and-deploy-docs
+    image: hub.codefirst.iut.uca.fr/thomas.bellembois/codefirst-docdeployer
+    failure: ignore
+    volumes:
+      - name: docs
+        path: /docs
+    commands:
+      - /entrypoint.sh
+
+volumes:
+  - name: docs
+    temp: {}

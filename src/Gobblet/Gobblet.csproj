@@ -1,0 +1,173 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<IsPublishable>True</IsPublishable>
+
+
+		<WindowsPackageType>None</WindowsPackageType>
+		<!--<RuntimeIdentifiers>win10-x64</RuntimeIdentifiers>-->
+		<TargetFrameworks>net9.0-windows10.0.26100.0</TargetFrameworks>
+		<!-- Uncomment to also build the tizen app. You will need to install tizen by following this: https://github.com/Samsung/Tizen.NET -->
+		<!-- <TargetFrameworks>$(TargetFrameworks);net9.0-tizen</TargetFrameworks> -->
+
+		<!-- Note for MacCatalyst:
+		The default runtime is maccatalyst-x64, except in Release config, in which case the default is maccatalyst-x64;maccatalyst-arm64.
+		When specifying both architectures, use the plural <RuntimeIdentifiers> instead of the singular <RuntimeIdentifier>.
+		The Mac App Store will NOT accept apps with ONLY maccatalyst-arm64 indicated;
+		either BOTH runtimes must be indicated or ONLY macatalyst-x64. -->
+		<!-- For example: <RuntimeIdentifiers>maccatalyst-x64;maccatalyst-arm64</RuntimeIdentifiers> -->
+
+		<OutputType>Exe</OutputType>
+		<RootNamespace>Gobblet</RootNamespace>
+		<UseMaui>true</UseMaui>
+		<SingleProject>true</SingleProject>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+
+    
+		<!-- Display name -->
+		<ApplicationTitle>Gobblet</ApplicationTitle>
+
+		<!-- App Identifier -->
+		<ApplicationId>com.companyname.gobblet</ApplicationId>
+
+		<!-- Versions -->
+		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+		<ApplicationVersion>1</ApplicationVersion>
+
+		<!-- To develop, package, and publish an app to the Microsoft Store, see: https://aka.ms/MauiTemplateUnpackaged -->
+
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">15.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">21.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
+		<TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'tizen'">6.5</SupportedOSPlatformVersion>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- App Icon -->
+		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#512BD4" />
+
+		<!-- Splash Screen -->
+		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#512BD4" BaseSize="128,128" />
+
+		<!-- Images -->
+		<MauiImage Include="Resources\Images\*" />
+		<MauiImage Update="Resources\Images\dotnet_bot.png" Resize="True" BaseSize="300,185" />
+
+		<!-- Custom Fonts -->
+		<MauiFont Include="Resources\Fonts\*" />
+
+		<!-- Raw Assets (also remove the "Resources\Raw" prefix) -->
+		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Compile Remove="Resources\Styles\ColorsLight.cs" />
+	  <Compile Remove="Resources\Styles\Dictionary1.xaml.cs" />
+	  <Compile Remove="Resources\Styles\NewPage1.xaml.cs" />
+	  <Compile Remove="Resources\Styles\Resource1.Designer.cs" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <EmbeddedResource Remove="Resources\Styles\Resource1.resx" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <MauiXaml Remove="Resources\Styles\Colors - Copier.xaml" />
+	  <MauiXaml Remove="Resources\Styles\ColorsLight.xaml" />
+	  <MauiXaml Remove="Resources\Styles\Dictionary1.xaml" />
+	  <MauiXaml Remove="Resources\Styles\NewPage1.xaml" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="CommunityToolkit.Maui" Version="9.0.0" />
+		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="9.0.0" />
+		<PackageReference Include="Plugin.Maui.Audio" Version="4.0.0" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\Gobblet.Model\Gobblet.Model.csproj" />
+	  <ProjectReference Include="..\GobbletPersistance\GobbletPersistance.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		
+		<Compile Update="choix_pseudo.xaml.cs">
+		 <DependentUpon>choix_pseudo.xaml</DependentUpon>
+		</Compile>
+		
+		<Compile Update="choix_pseudo.xaml.cs">
+			<DependentUpon>Choix_pseudo.xaml</DependentUpon>
+		</Compile>
+		
+		<Compile Update="Choix.xaml.cs">
+			<DependentUpon>Choix.xaml</DependentUpon>
+		</Compile>
+		
+		<Compile Update="ChargerPartie.xaml.cs">
+		  <DependentUpon>ChargerPartie.xaml</DependentUpon>
+		</Compile>
+		
+		<Compile Update="QuitterPartie.xaml.cs">
+		  <DependentUpon>QuitterPartie.xaml</DependentUpon>
+		</Compile>
+		
+		<Compile Update="WinPage.xaml.cs">
+			<DependentUpon>WinPage.xaml</DependentUpon>
+		</Compile> 
+		
+		<Compile Update="GameView.xaml.cs">
+			<DependentUpon>GameView.xaml</DependentUpon>
+		</Compile>
+		
+		 <Compile Update="Parametres.xaml.cs">
+			<DependentUpon>Parametres.xaml</DependentUpon>
+		</Compile>
+		
+  	</ItemGroup>
+	
+	<ItemGroup>
+
+		<MauiXaml Update="Choix_pseudo.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		
+		<MauiXaml Update="Choix_pseudo.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		
+		<MauiXaml Update="Choix.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		
+		<MauiXaml Update="ChargerPartie.xaml">
+		  <Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		
+		<MauiXaml Update="NewPage1.xaml">
+		  <Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		
+		<MauiXaml Update="QuitterPartie.xaml">
+		  <Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		
+		<MauiXaml Update="WinPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml> 
+          
+		<MauiXaml Update="GameView.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+	  
+		<MauiXaml Update="Parametres.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		
+	</ItemGroup>
+
+
+</Project>

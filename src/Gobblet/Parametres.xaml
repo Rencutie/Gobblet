@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup
+   xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+   xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+   xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+   x:Class="Gobblet.Parametres">
+
+    <VerticalStackLayout
+        Padding="0,40,0,40"
+        BackgroundColor="#e6ecf2"
+        Spacing="0">
+
+        <Label Text="Paramètres"
+               FontSize="32"
+               FontAttributes="Bold"
+               TextColor="#126C87"
+               HorizontalOptions="Center"
+               Margin="0,0,0,10"/>
+        <BoxView HeightRequest="2" Color="#ffd37e" WidthRequest="120" HorizontalOptions="Center" Margin="0,0,0,20"/>
+
+        <Frame
+            Margin="30,0,30,0"
+            Padding="30"
+            CornerRadius="30"
+            BackgroundColor="White"
+            HasShadow="True">
+
+            <VerticalStackLayout Spacing="30">
+
+                <!-- Musique -->
+                <HorizontalStackLayout Spacing="15" VerticalOptions="Center">
+                    <!--<Image Source="music_icon.png" HeightRequest="28" WidthRequest="28"/>-->
+                    <Label Text="Musique" FontSize="20" TextColor="#126C87" VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+                <Slider x:Name="MusiqueSlider"
+                        Minimum="0"
+                        Maximum="1"
+                        Value="1"
+                        ThumbColor="#0e69b8"
+                        MaximumTrackColor="#a3abaf"
+                        MinimumTrackColor="#0e69b8"
+                        HeightRequest="30"
+                        ValueChanged="OnMusiqueVolumeChanged"/>
+
+                <!-- Effets sonores -->
+                <HorizontalStackLayout Spacing="15" VerticalOptions="Center">
+                    <!--<Image Source="sound_icon.png" HeightRequest="28" WidthRequest="28"/>-->
+                    <Label Text="Effets sonores" FontSize="20" TextColor="#126C87" VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+                <Slider x:Name="EffetsSlider"
+                        Minimum="0"
+                        Maximum="1"
+                        Value="1"
+                        ThumbColor="#ffd37e"
+                        MaximumTrackColor="#a3abaf"
+                        MinimumTrackColor="#ffd37e"
+                        HeightRequest="30"
+                        ValueChanged="OnEffectsVolumeChanged"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <Button
+            x:Name="Quit"
+            Text="Retour"
+            FontAttributes="Bold"
+            FontSize="20"
+            TextColor="White"
+            BackgroundColor="#126C87"
+            BorderColor="#ffd37e"
+            BorderWidth="2"
+            CornerRadius="25"
+            HeightRequest="55"
+            WidthRequest="180"
+            HorizontalOptions="Center"
+            Margin="0,30,0,0"
+            Clicked="OnRetourClicked"/>
+    </VerticalStackLayout>
+</toolkit:Popup>

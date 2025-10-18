@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    xmlns:popups="clr-namespace:Gobblet"
+    x:Class="Gobblet.QuitterPartie">
+    <toolkit:Popup.Resources>
+        <Style TargetType="{x:Type popups:QuitterPartie}">
+            <Setter Property="Size" Value="420,180" />
+            <Setter Property="Color" Value="Green" />
+            <Setter Property="HorizontalOptions" Value="Center" />
+            <Setter Property="VerticalOptions" Value="Start" />
+            <Setter Property="CanBeDismissedByTappingOutsideOfPopup" Value="True" />
+        </Style>
+    </toolkit:Popup.Resources>
+
+    <Border
+        BackgroundColor="White"
+        Padding="24"
+        Stroke="#cccccc"
+        StrokeThickness="2"
+        StrokeShape="RoundRectangle 16,16"
+        HorizontalOptions="Center"
+        VerticalOptions="Center"
+        WidthRequest="420"
+        HeightRequest="180">
+        <VerticalStackLayout Spacing="24" HorizontalOptions="Center" VerticalOptions="Center">
+            <Label Text="Êtes-vous sûr de vouloir quitter ?"
+                   TextColor="Black"
+                   FontSize="18"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"/>
+            <HorizontalStackLayout Spacing="16" HorizontalOptions="Start">
+                <Button Text="Quitter et&#x0a;sauvgarder"
+                        BackgroundColor="#d9534f"
+                        TextColor="White"
+                        Clicked="OnQuitterSauverClicked"
+                        WidthRequest="110"/>
+                <Button Text="Quitter sans&#x0a;sauvgarder"
+                        BackgroundColor="Red"
+                        TextColor="White"
+                        Clicked="OnQuitterClicked"
+                        WidthRequest="110"/>    
+                <Button Text="Annuler"
+                        BackgroundColor="#f0ad4e"
+                        TextColor="White"
+                        Clicked="OnAnnulerClicked"
+                        WidthRequest="110"/>
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </Border>
+</toolkit:Popup>

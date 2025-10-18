@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="Gobblet.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:Gobblet"
+    Shell.FlyoutBehavior="Flyout"
+    Title="Gobblet">
+
+    <ShellContent
+        Title="Home"
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Route="MainPage" />
+    
+    
+    <!--<ShellContent
+        Title="Game"
+        ContentTemplate="{DataTemplate local:GameView}"
+        Route="GameView" />
+
+    <ShellContent
+        Title="Parametres"
+        ContentTemplate="{DataTemplate local:Parametres}"
+        Route="Parametres" />
+
+    <ShellContent
+        Title="Rules"
+        ContentTemplate="{DataTemplate local:Regles}"
+        Route="Rules" />
+
+    <ShellContent
+       Title="Choix"
+       ContentTemplate="{DataTemplate local:Choix}"
+       Route="Choix" />
+
+    <ShellContent
+       Title="WinPage"
+       ContentTemplate="{DataTemplate local:WinPage}"
+       Route="WinPage" />-->
+    
+    
+    
+</Shell>

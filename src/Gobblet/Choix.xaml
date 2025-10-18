@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Gobblet.Choix">
+
+    <StackLayout>
+        <Grid ColumnDefinitions="*,550,*"
+                RowDefinitions="100,400,100"
+                ColumnSpacing="5"
+                RowSpacing="5">
+
+
+            <Rectangle Fill="#126C87" 
+                       Grid.Row="1" 
+                       Grid.Column="1" 
+                       RadiusX="50" 
+                       RadiusY="50" 
+                       Stroke="#ffd37e"
+                       StrokeThickness="3"
+                       />
+
+
+            <Grid ColumnDefinitions="0,100,100,200"
+                  RowDefinitions="100,20, 50, 100,100"
+                  Grid.Column="1"
+                  Grid.Row="1">
+
+                <Label Text="Choix des pseudos" TextColor="Black" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="4" HorizontalOptions="Center" Margin="120,5,0,0" FontSize="Title"/>
+                <Label Text="{Binding MsgErreur}" TextColor="Red" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="4" HorizontalOptions="Center" Margin="120,40,0,0" FontSize="16"/>
+
+
+                <HorizontalStackLayout Grid.Row="2" Grid.Column="1" Spacing="10">
+                    <Label Text="Bot" VerticalOptions="Center" Margin="10,0,0,0" />
+                    <Switch x:Name="BotJoueur1" />
+                </HorizontalStackLayout>
+                
+                <Label Text="Joueur 1" Grid.Row="2" Grid.Column="2" FontAttributes="Bold" FontSize="20" HorizontalTextAlignment="Start" Margin="0, 10 ,0, 0"/>
+                <Entry x:Name="PseudoJoueur1Entry"
+                    Placeholder="Pseudo"
+                    Grid.Row="2"
+                    Grid.Column="4"
+                    HeightRequest="20"
+                    WidthRequest="150"
+                    ClearButtonVisibility="WhileEditing"
+                    BackgroundColor="#669bbc"/>
+
+                <HorizontalStackLayout Grid.Row="3" Grid.Column="1" Spacing="10">
+                    <Label Text="Bot" VerticalOptions="Center" Margin="10,55,0,0" />
+                    <Switch x:Name="BotJoueur2"  Margin="0,55,0,0"/>
+                </HorizontalStackLayout>
+                <Label Text="Joueur 2" Grid.Row="3" Grid.Column="2" FontAttributes="Bold" FontSize="20" HorizontalTextAlignment="Start" Margin="0, 60 ,0, 0"/>
+                <Entry x:Name="PseudoJoueur2Entry"
+                     Placeholder="Pseudo"
+                     Grid.Row="3"
+                     Grid.Column="4"
+                     HeightRequest="20"
+                     WidthRequest="150"
+                     Margin="0, 50, 0, 0"
+                     ClearButtonVisibility="WhileEditing"
+                     BackgroundColor="#669bbc"/>
+
+                <Button
+                    Grid.Row="4"
+                    Grid.Column="2"
+                    Grid.ColumnSpan="3"
+                    HeightRequest="50"
+                    FontSize="20"
+                    BackgroundColor="#126C87"
+                    BorderColor="#f2d49c"
+                    BorderWidth="3"
+                    CornerRadius="25"
+                    Clicked="OnClickedJouerAsync"
+                    x:Name="Play"
+                    Text="Jouer"
+                    Margin="5"   
+                    />
+
+
+
+
+
+
+            </Grid>
+
+        </Grid>
+        <HorizontalStackLayout HorizontalOptions="Start" >
+            <Button 
+                x:Name="Empty"
+                WidthRequest="150"
+                HorizontalOptions="Start"
+                CornerRadius="20"
+                BorderColor="#ffd37e"
+                BackgroundColor="#126C87"
+                BorderWidth="2"
+                Text="Règle"
+                TextTransform="Uppercase"
+                FontAttributes="Bold"
+                Clicked="OnReglesClicked"
+                FontSize="17"
+                Margin="80, 250, 650, 0"
+            />
+            
+            <Button 
+                x:Name="Settings"
+                WidthRequest="150"
+                HorizontalOptions="Start"
+                CornerRadius="20"
+                BorderColor="#ffd37e"
+                BackgroundColor="#126C87"
+                BorderWidth="2"
+                Text="Paramètres"
+                Clicked="OnParametresClicked"
+                TextTransform="Uppercase"
+                FontAttributes="Bold"
+                FontSize="17"
+                Margin="0, 250, 650, 0"
+            />
+            
+            <Button 
+                x:Name="Quit"
+                WidthRequest="150"
+                HorizontalOptions="Start"
+                CornerRadius="20"
+                BorderColor="#ffd37e"
+                BackgroundColor="#126C87"
+                BorderWidth="2"
+                Text="Retour"
+                Clicked="OnRetourClicked"
+                TextTransform="Uppercase"
+                FontAttributes="Bold"
+                FontSize="17"
+                Margin="0, 250, 0, 0"
+            />
+        </HorizontalStackLayout>
+
+    </StackLayout>
+</ContentPage>

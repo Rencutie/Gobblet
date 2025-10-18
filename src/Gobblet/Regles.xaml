@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup
+   xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+   xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+   xmlns:local="clr-namespace:Gobblet"
+   xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+   x:Class="Gobblet.Regles" Color="Transparent">
+
+    <Grid ColumnDefinitions="200,800,*"
+          RowDefinitions="25,100,800,100"
+          ColumnSpacing="0"
+          RowSpacing="0">
+
+        <!-- Sommaire latéral -->
+        <Frame Grid.Row="1" Grid.RowSpan="3" Grid.Column="0"
+       CornerRadius="25"
+       HasShadow="True"
+       Padding="0"
+       BackgroundColor="#e6e2d3"
+       Margin="10,0,10,100"
+       BorderColor="#a0815e">
+            <StackLayout Padding="10,30,10,0"
+                 Spacing="18"
+                 VerticalOptions="Start">
+                
+                <Label Text="Sommaire"
+               FontAttributes="Bold"
+               FontSize="22"
+               TextColor="#a0815e"
+               Margin="0,0,0,10"
+               HorizontalOptions="Center"/>
+                
+                <Button Text="Présentation"
+                CommandParameter="SectionPresentation"
+                Clicked="OnSummaryClicked"
+                BorderWidth="3"
+                CornerRadius="25"
+                BorderColor="#f2d49c"
+                BackgroundColor="#126C87"/>
+                
+                <Button Text="But du jeu"
+                CommandParameter="SectionBut"
+                Clicked="OnSummaryClicked"
+                BorderWidth="3"
+                CornerRadius="25"
+                BorderColor="#f2d49c"
+                BackgroundColor="#126C87"/>
+                
+                <Button Text="Préparation"
+                CommandParameter="SectionPreparation"
+                Clicked="OnSummaryClicked"
+                BorderWidth="3"
+                CornerRadius="25"
+                BackgroundColor="#126C87"
+                BorderColor="#f2d49c"/>
+                
+                <Button Text="Déroulement"
+                CommandParameter="SectionDeroulement"
+                Clicked="OnSummaryClicked"
+                BorderWidth="3"
+                CornerRadius="25"
+                BackgroundColor="#126C87"
+                BorderColor="#f2d49c"/>
+                
+                <Button Text="Fin de la partie"
+                CommandParameter="SectionFin"
+                Clicked="OnSummaryClicked"
+                BorderWidth="3"
+                CornerRadius="25"
+                BorderColor="#f2d49c"
+                BackgroundColor="#126C87"/>
+                
+                <Button Text="Durée"
+                CommandParameter="SectionDuree"
+                Clicked="OnSummaryClicked"
+                BorderWidth="3"
+                CornerRadius="25"
+                BorderColor="#f2d49c"
+                BackgroundColor="#126C87"/>
+            </StackLayout>
+        </Frame>
+
+        <!-- Carte centrale avec ombre et coins arrondis -->
+        <Frame Grid.Row="1" Grid.Column="1" Grid.RowSpan="2"
+               CornerRadius="40"
+               HasShadow="True"
+               Padding="0"
+               BackgroundColor="#e6e2d3"
+               BorderColor="#a0815e"
+               Margin="0,0,0,0"/>
+
+        <!-- Titre principal -->
+        <Label Grid.Row="1" Grid.Column="1"
+               Text="Règles"
+               Margin="0, 0, 0, 30"
+               FontSize="54"
+               FontFamily="Georgia"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               VerticalOptions="Start"
+               TextColor="#a0815e"
+               />
+
+        <!-- Contenu défilant -->
+        <ScrollView x:Name="MainScrollView" Grid.Row="2" Grid.Column="1" Margin="0, 0, 0, 15" BackgroundColor="Transparent">
+            <StackLayout Margin="30, 0, 30, 0" VerticalOptions="Start" Spacing="18">
+
+                <!-- Présentation -->
+                <Label x:Name="SectionPresentation" Text="PRÉSENTATION"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="#7a5c36"
+                       Margin="0,10,0,0"/>
+                <Label Text="- un plateau de 16 cases;&#x0a;- 24 “Gobblets” en bois: 12 clairs et 12 foncés."
+                       FontSize="18"
+                       TextColor="#444"/>
+
+                <!-- But du jeu -->
+                <Label x:Name="SectionBut" Text="BUT DU JEU"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="#7a5c36"
+                       Margin="0,10,0,0"/>
+                <Label Text="Aligner 4 Gobblets à sa couleur, verticalement, horizontalement ou en diagonale (fig. 1)."
+                       FontSize="18"
+                       TextColor="#444"/>
+                <Image Source="regle_fig1.png" WidthRequest="220" HorizontalOptions="Center"/>
+
+                <!-- Préparation -->
+                <Label x:Name="SectionPreparation" Text="PRÉPARATION"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="#7a5c36"
+                       Margin="0,10,0,0"/>
+                <Label Text="Chaque joueur range ses pièces en dehors du plateau en 3 piles de 4 pièces, les plus grosses gobant successivement les plus petites (fig. 2)."
+                       FontSize="18"
+                       TextColor="#444"/>
+                <Image Source="regles_fig2.png" WidthRequest="220" HorizontalOptions="Center"/>
+
+                <!-- Déroulement -->
+                <Label x:Name="SectionDeroulement" Text="DÉROULEMENT D’UNE PARTIE"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="#7a5c36"
+                       Margin="0,10,0,0"/>
+                <Label Text="À tour de rôle, chaque joueur doit :&#x0a;- soit mettre en jeu un nouveau Gobblet (fig. 3),"
+                       FontSize="18"
+                       TextColor="#444"/>
+                <Image Source="regle_fig3.png" WidthRequest="220" HorizontalOptions="Center"/>
+                <Label Text="- soit déplacer un de ses Gobblets déjà en jeu (fig. 4)."
+                       FontSize="18"
+                       TextColor="#444"/>
+                <Image Source="regle_fig4.png" WidthRequest="220" HorizontalOptions="Center"/>
+                <Label Text="Les Gobblets empilés doivent être joués dans l’ordre, en prenant toujours une des pièces du dessus d’une des piles."
+                       FontSize="18"
+                       TextColor="#444"/>
+                <Label Text="Un nouveau Gobblet mis en jeu doit être obligatoirement placé sur une case vide, sauf si l’adversaire a 3 Gobblets alignés : dans ce seul cas, on peut prendre un Gobblet à l’extérieur du plateau pour gober une de ces 3 pièces."
+                       FontSize="18"
+                       TextColor="#444"/>
+                <Label Text="Une fois engagé, un Gobblet ne peut pas être ressorti du jeu. Un Gobblet peut être déplacé même si toutes les pièces ne sont pas encore sur le plateau."
+                       FontSize="18"
+                       TextColor="#444"/>
+                <Label Text="Tout déplacement se fait en soulevant le Gobblet à la verticale puis en le reposant sur une case vide ou sur une case occupée par un Gobblet de taille inférieure, qui est alors “gobé” (couvert et caché par le Gobblet déplacé)."
+                       FontSize="18"
+                       TextColor="#444"/>
+                <Label Text="Tout Gobblet plus petit peut être gobé (fig. 5)."
+                       FontSize="18"
+                       TextColor="#444"/>
+                <Image Source="regle_fig5.png" WidthRequest="220" HorizontalOptions="Center"/>
+                <Label Text="Un joueur peut gober ses propres pièces (fig. 6)."
+                       FontSize="18"
+                       TextColor="#444"/>
+                <Image Source="regle_fig6.png" WidthRequest="220" HorizontalOptions="Center"/>
+                <Label Text="Lorsqu’un Gobblet déjà en jeu est touché, il doit impérativement être joué. En soulevant un de ses Gobblets, un joueur peut découvrir une pièce adverse qui complète une ligne gagnante : s’il ne peut pas reposer son Gobblet sur une des 3 autres pièces composant cette ligne, il perd la partie (fig. 7)."
+                       FontSize="18"
+                       TextColor="#444"/>
+                <Image Source="regle_fig7.png" WidthRequest="220" HorizontalOptions="Center"/>
+
+                <!-- Fin de partie -->
+                <Label x:Name="SectionFin" Text="FIN DE LA PARTIE"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="#7a5c36"
+                       Margin="0,10,0,0"/>
+                <Label Text="Dès qu’un joueur a 4 Gobblets alignés, il gagne la partie (fig. 2)."
+                       FontSize="18"
+                       TextColor="#444"/>
+                <Image Source="regles_fig2.png" WidthRequest="220" HorizontalOptions="Center"/>
+
+                <!-- Durée -->
+                <Label x:Name="SectionDuree" Text="DURÉE D’UNE PARTIE"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="#7a5c36"
+                       Margin="0,10,0,0"/>
+                <Label Text="De 10 à 20 minutes. En tournoi, il est possible d’allouer à chaque joueur un temps limité."
+                       FontSize="18"
+                       TextColor="#444"
+                       Margin="0,0,0,20"/>
+            </StackLayout>
+        </ScrollView>
+
+        <!-- Bouton modernisé et centré -->
+        <Button 
+            Grid.Row="3"
+            Grid.Column="1"
+            x:Name="Quit"
+            WidthRequest="170"
+            HorizontalOptions="Center"
+            CornerRadius="25"
+            BorderColor="#ffd37e"
+            BackgroundColor="#126C87"
+            BorderWidth="2"
+            Text="Retour"
+            TextTransform="Uppercase"
+            FontAttributes="Bold"
+            FontSize="19"
+            HeightRequest="54"
+            TextColor="White"
+            Clicked="OnRetourClicked"
+        />
+    </Grid>
+</toolkit:Popup>
