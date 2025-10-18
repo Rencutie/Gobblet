@@ -6,10 +6,9 @@ Bienvenue dans le super jeu **Gobblet** ! 🎲🎉
 
 ## 👥 Membres de l'équipe
 
-- **Corentin CAILLOT**  
-- **Luc HAUWEL**  
-- **Marwan CHBIHI**  
-- *Groupe 2*  
+- **Corentin**  
+- **Luc**  
+- **Marwan**  
 
 ---
 
@@ -23,7 +22,7 @@ Bienvenue dans le super jeu **Gobblet** ! 🎲🎉
 - User stories  
 - Persona  
 
-🔗 **[Accéder au Wiki du projet](https://codefirst.iut.uca.fr/git/2025_SAE_1A/SAE_1A_G2_CAILLOT_HAUWEL_CHBIHI_GOBBLET/wiki/Contexte)**  
+🔗 **[Accéder au Wiki du projet](https://github.com/Rencutie/Gobblet/wiki/Jalon-1-%253A-Contexte)**  
 
 ---
 
@@ -36,7 +35,7 @@ Bienvenue dans le super jeu **Gobblet** ! 🎲🎉
 - Description de l'architectured de l'application
 
 
-🔗 **[Accéder au Wiki du projet](https://codefirst.iut.uca.fr/git/2025_SAE_1A/SAE_1A_G2_CAILLOT_HAUWEL_CHBIHI_GOBBLET/wiki/Contexte)**  
+🔗 **[Accéder au Wiki du projet](https://github.com/Rencutie/Gobblet/wiki/Jalon-2-%253A-Architecture-de-l%2527application-)**  
 
 ---
 
@@ -48,32 +47,7 @@ Bienvenue dans le super jeu **Gobblet** ! 🎲🎉
 
 
 
-🔗 **[Accéder au Wiki du projet](https://codefirst.iut.uca.fr/git/2025_SAE_1A/SAE_1A_G2_CAILLOT_HAUWEL_CHBIHI_GOBBLET/wiki/Contexte)**  
-
----
-
-
-## 📌 Jalon 4
-
-**Rendu attendu :**  
--Jeu finalisé 
-
-
-🔗 **[Accéder à la release](https://codefirst.iut.uca.fr/git/2025_SAE_1A/SAE_1A_G2_CAILLOT_HAUWEL_CHBIHI_GOBBLET/releases)**  
-
----
-
-
----
-
-
-## 📌 Jalon 5
-
-**Rendu attendu :**  
--Video promotionelle du jeu 
-
-
-🔗 **[Accéder à la vidéo](https://opencast.dsi.uca.fr/paella/ui/watch.html?id=a35267a1-3aee-49a4-a534-36b680b62176)**  
+🔗 **[Accéder au Wiki du projet](https://github.com/Rencutie/Gobblet/wiki/Jalon-2-%253A-Diagramme-de-classes)**  
 
 ---
 
